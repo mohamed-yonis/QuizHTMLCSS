@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML & CSS Exam — SOHDI</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --border: #e2e0d8;
+    --border-strong: #c8c5bc;
+    --text: #1a1917;
+    --text-muted: #6b6860;
+    --text-hint: #9c9a96;
+    --accent: #1a5c3a;
+    --accent-light: #e8f3ed;
+    --accent-text: #0f3b25;
+    --warn: #7a4f10;
+    --warn-light: #fef3e2;
+    --danger: #8b1a1a;
+    --danger-light: #fdeaea;
+    --success: #1a5c3a;
+    --success-light: #e8f3ed;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .site-header .logo-mark {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+  .site-header .title-group h1 { font-size: 15px; font-weight: 600; }
+  .site-header .title-group p { font-size: 12px; opacity: 0.75; }
+  .site-header .timer-box {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+  }
+  .timer-box.warn { background: rgba(255,160,0,0.3); border-color: rgba(255,160,0,0.5); }
+  .timer-box.danger { background: rgba(255,60,60,0.4); border-color: rgba(255,60,60,0.6); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+  /* ── Screens ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── Start screen ── */
+  .start-wrap {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+  }
+  .start-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .start-hero {
+    background: var(--accent);
+    color: #fff;
+    padding: 40px 36px 36px;
+  }
+  .start-hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+  .start-hero h2 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .start-hero p { font-size: 14px; opacity: 0.8; line-height: 1.6; }
+  .start-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .meta-item { font-size: 13px; opacity: 0.85; }
+  .meta-item strong { display: block; font-size: 20px; font-weight: 700; }
+  .start-body { padding: 28px 36px; }
+  .student-form { margin-bottom: 24px; }
+  .student-form label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); letter-spacing: 0.3px; }
+  .student-form input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.15s;
+    margin-bottom: 12px;
+  }
+  .student-form input:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .part-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .part-pill .pnum { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; text-transform: uppercase; }
+  .part-pill .pname { font-size: 13px; font-weight: 600; color: var(--text); margin: 2px 0; }
+  .part-pill .ptype { font-size: 11px; color: var(--text-hint); }
+  .start-rules { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; margin-bottom: 24px; font-size: 13px; color: var(--accent-text); line-height: 1.7; }
+  .start-rules ul { padding-left: 18px; }
+  .btn-start {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+    letter-spacing: 0.2px;
+  }
+  .btn-start:hover { opacity: 0.88; }
+
+  /* ── Quiz screen ── */
+  .quiz-layout {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .part-badge {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-light);
+    color: var(--accent-text);
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid rgba(26,92,58,0.2);
+  }
+  .q-counter { font-size: 13px; color: var(--text-muted); }
+  .progress-track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 5px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.35s ease;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .q-type-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+  .type-tf { background: #e8f3ed; color: #0f3b25; }
+  .type-mc { background: #fef3e2; color: #7a4f10; }
+  .type-code { background: #f0ecff; color: #3d2882; }
+
+  .q-text { font-size: 17px; font-weight: 500; line-height: 1.55; margin-bottom: 20px; color: var(--text); }
+  .code-block {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    margin-bottom: 18px;
+    overflow-x: auto;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .opt {
+    padding: 12px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    text-align: left;
+    transition: all 0.12s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .opt .opt-key {
+    width: 26px; height: 26px; flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+  }
+  .opt:hover:not(:disabled) { background: var(--bg); border-color: var(--accent); }
+  .opt:hover:not(:disabled) .opt-key { border-color: var(--accent); color: var(--accent); }
+  .opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .opt.correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt.wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+  .opt.wrong .opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt.reveal-correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .opt.reveal-correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-correct { background: var(--success-light); color: var(--success); border: 1px solid rgba(26,92,58,0.2); }
+  .feedback-wrong { background: var(--danger-light); color: var(--danger); border: 1px solid rgba(139,26,26,0.2); }
+
+  /* Writing */
+  .write-area {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 14px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    background: #fafaf8;
+    color: var(--text);
+    resize: vertical;
+    min-height: 110px;
+    transition: border-color 0.15s;
+  }
+  .write-area:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .write-hint { font-size: 12px; color: var(--text-hint); margin: 8px 0 14px; }
+  .btn-show-model {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 9px 18px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.12s;
+    margin-bottom: 12px;
+  }
+  .btn-show-model:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .model-answer-box {
+    background: #1e1e1e;
+    color: #4ec9b0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .model-answer-box.show { display: block; }
+  .self-mark-row { display: none; gap: 10px; margin-top: 4px; }
+  .self-mark-row.show { display: flex; }
+  .btn-self {
+    flex: 1;
+    padding: 11px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.12s;
+  }
+  .btn-self:hover { border-color: var(--accent); }
+  .btn-self.marked-yes { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .btn-self.marked-no { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+  /* Nav */
+  .nav-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn-nav {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.12s;
+    font-weight: 500;
+  }
+  .btn-nav:hover { border-color: var(--accent); }
+  .btn-nav.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-nav.primary:hover { opacity: 0.88; }
+  .nav-note { margin-left: auto; font-size: 12px; color: var(--text-hint); }
+
+  /* Question map */
+  .q-map-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .q-map-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-hint); margin-bottom: 10px; }
+  .q-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .q-dot {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.1s;
+  }
+  .q-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .q-dot.current { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .q-dot.answered-correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .q-dot.answered-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+  .q-dot.answered-write { background: #f0ecff; border-color: #7c5cbf; color: #3d2882; }
+
+  /* Result */
+  .result-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .result-top {
+    background: var(--accent);
+    color: #fff;
+    padding: 36px 36px 32px;
+    text-align: center;
+  }
+  .result-name { font-size: 13px; opacity: 0.75; margin-bottom: 4px; }
+  .result-pct { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+  .result-grade { font-size: 20px; font-weight: 600; opacity: 0.9; margin-top: 6px; }
+  .result-bottom { padding: 28px 36px; }
+  .result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-box { background: var(--bg); border-radius: var(--radius); padding: 14px 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-box .sv { font-size: 24px; font-weight: 700; color: var(--text); }
+  .stat-box .sl { font-size: 11px; color: var(--text-hint); margin-top: 2px; }
+  .part-breakdown { margin-bottom: 24px; }
+  .part-breakdown h3 { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .part-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .part-row:last-child { border-bottom: none; }
+  .part-row .pr-name { flex: 1; color: var(--text); }
+  .part-row .pr-track { flex: 2; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .part-row .pr-fill { height: 8px; background: var(--accent); border-radius: 4px; transition: width 0.6s ease; }
+  .part-row .pr-score { font-weight: 700; color: var(--text); min-width: 36px; text-align: right; }
+  .q-review { margin-bottom: 24px; }
+  .q-review h3 { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .review-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .review-item:last-child { border-bottom: none; }
+  .review-num { font-weight: 700; color: var(--text-hint); min-width: 26px; }
+  .review-q { flex: 1; color: var(--text-muted); line-height: 1.4; }
+  .review-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .tag-ok { background: var(--success-light); color: var(--success); }
+  .tag-bad { background: var(--danger-light); color: var(--danger); }
+  .tag-manual { background: #f0ecff; color: #3d2882; }
+  .btn-retry {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .btn-retry:hover { opacity: 0.88; }
+
+  /* Mobile */
+  @media (max-width: 520px) {
+    .start-hero { padding: 28px 20px 24px; }
+    .start-body { padding: 20px; }
+    .q-card { padding: 20px 16px; }
+    .result-top { padding: 28px 20px; }
+    .result-bottom { padding: 20px; }
+    .result-pct { font-size: 56px; }
+    .site-header .timer-box { font-size: 15px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-mark">SU</div>
+  <div class="title-group">
+    <h1>Salaam University</h1>
+    <p>Web Development — HTML & CSS Exam</p>
+  </div>
+  <div class="timer-box" id="timer" style="display:none">00:00</div>
+</header>
+
+<!-- START SCREEN -->
+<div id="start-screen" class="screen active">
+  <div class="start-wrap">
+    <div class="start-card">
+      <div class="start-hero">
+        <p class="eyebrow">Final Exam</p>
+        <h2>HTML & CSS Knowledge Test</h2>
+        <p>This exam assesses your understanding of HTML structure, elements, and CSS fundamentals. Answer every question honestly — your score reflects your true level.</p>
+        <div class="start-meta">
+          <div class="meta-item"><strong>50</strong> Questions</div>
+          <div class="meta-item"><strong>60</strong> Minutes</div>
+          <div class="meta-item"><strong>5</strong> Parts</div>
+        </div>
+      </div>
+      <div class="start-body">
+        <div class="student-form">
+          <label for="s-name">Full Name</label>
+          <input type="text" id="s-name" placeholder="Enter your full name" autocomplete="off">
+          <label for="s-id">Student ID</label>
+          <input type="text" id="s-id" placeholder="Enter your student ID" autocomplete="off">
+        </div>
+        <div class="parts-grid">
+          <div class="part-pill"><div class="pnum">Part 1</div><div class="pname">HTML Basics</div><div class="ptype">10 × True/False</div></div>
+          <div class="part-pill"><div class="pnum">Part 2</div><div class="pname">HTML Elements</div><div class="ptype">10 × MCQ</div></div>
+          <div class="part-pill"><div class="pnum">Part 3</div><div class="pname">CSS Basics</div><div class="ptype">10 × True/False</div></div>
+          <div class="part-pill"><div class="pnum">Part 4</div><div class="pname">CSS Selectors</div><div class="ptype">10 × MCQ</div></div>
+          <div class="part-pill"><div class="pnum">Part 5</div><div class="pname">Write Code</div><div class="ptype">10 × Writing</div></div>
+        </div>
+        <div class="start-rules">
+          <ul>
+            <li>For True/False and MCQ, click your answer — feedback shows immediately.</li>
+            <li>For writing questions, type your code then click <strong>Show model answer</strong> to compare and self-mark.</li>
+            <li>You have <strong>60 minutes</strong>. The timer starts when you begin.</li>
+            <li>You can navigate back to review previous answers.</li>
+          </ul>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">Begin Exam →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen">
+  <div class="quiz-layout">
+    <div class="q-map-wrap">
+      <div class="q-map-label">Question map — click to jump</div>
+      <div class="q-map" id="q-map"></div>
+    </div>
+    <div class="quiz-topbar">
+      <span class="part-badge" id="part-label"></span>
+      <span class="q-counter" id="q-counter"></span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar" style="width:2%"></div></div>
+    <div class="q-card" id="q-content"></div>
+    <div class="nav-bar">
+      <button class="btn-nav" id="btn-prev" onclick="prevQ()">← Back</button>
+      <button class="btn-nav primary" id="btn-next" onclick="nextQ()">Next →</button>
+      <span class="nav-note" id="nav-note"></span>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="screen">
+  <div class="result-wrap">
+    <div class="result-hero">
+      <div class="result-top">
+        <div class="result-name" id="r-name"></div>
+        <div class="result-pct" id="r-pct">0%</div>
+        <div class="result-grade" id="r-grade"></div>
+      </div>
+      <div class="result-bottom">
+        <div class="result-stats" id="r-stats"></div>
+        <div class="part-breakdown">
+          <h3>Score by part</h3>
+          <div id="part-rows"></div>
+        </div>
+        <div class="q-review">
+          <h3>Question review</h3>
+          <div id="review-list"></div>
+        </div>
+        <button class="btn-retry" onclick="retakeExam()">Retake Exam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // PART 1 — HTML Basics (True/False)
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"HTML stands for HyperText Markup Language.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"Every HTML document must have a &lt;head&gt; and a &lt;body&gt; tag.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"HTML tags are case-sensitive, so &lt;P&gt; and &lt;p&gt; are treated differently.",ans:false},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"The &lt;html&gt; tag is the root element of an HTML page.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"Comments in HTML are written like this: // this is a comment",ans:false},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"A web browser shows HTML tags as visible text on the screen.",ans:false},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"The DOCTYPE declaration tells the browser which version of HTML is being used.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"An HTML element can have more than one attribute.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"Self-closing tags like &lt;br&gt; do not need a separate closing tag.",ans:true},
+  {part:1,label:"Part 1 — HTML Basics",type:"tf",q:"The &lt;title&gt; tag is placed inside the &lt;body&gt; tag.",ans:false},
+
+  // PART 2 — HTML Elements (MCQ)
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which tag is used to create the largest heading?",opts:["&lt;h6&gt;","&lt;h1&gt;","&lt;header&gt;","&lt;big&gt;"],ans:1},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which HTML tag is used to create a hyperlink?",opts:["&lt;link&gt;","&lt;href&gt;","&lt;a&gt;","&lt;url&gt;"],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"What does the src attribute do in an &lt;img&gt; tag?",opts:["Sets the image size","Sets the image border","Specifies the path to the image file","Adds a caption below the image"],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which tag creates an unordered (bulleted) list?",opts:["&lt;ol&gt;","&lt;li&gt;","&lt;ul&gt;","&lt;dl&gt;"],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"What is the correct tag for a paragraph?",opts:["&lt;para&gt;","&lt;pg&gt;","&lt;paragraph&gt;","&lt;p&gt;"],ans:3},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which tag is used to make text bold with strong importance?",opts:["&lt;i&gt;","&lt;em&gt;","&lt;strong&gt;","&lt;s&gt;"],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which attribute specifies the destination URL of a link?",opts:["src","href","link","to"],ans:1},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which tag creates a table row?",opts:["&lt;td&gt;","&lt;th&gt;","&lt;tr&gt;","&lt;table&gt;"],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:'Which input type creates a checkbox?',opts:['type="check"','type="box"','type="checkbox"','type="tick"'],ans:2},
+  {part:2,label:"Part 2 — HTML Elements",type:"mc",q:"Which tag adds a line break inside text?",opts:["&lt;lb&gt;","&lt;newline&gt;","&lt;break&gt;","&lt;br&gt;"],ans:3},
+
+  // PART 3 — CSS Basics (True/False)
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"CSS stands for Cascading Style Sheets.",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"Inline CSS is written inside a &lt;style&gt; tag in the &lt;head&gt;.",ans:false},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"CSS can be linked to an HTML file using the &lt;link&gt; tag.",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"In CSS, a selector targets the HTML element you want to style.",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"The color property in CSS controls the background color of an element.",ans:false},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"CSS properties and values are separated by a colon ( : ).",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"You can apply multiple CSS properties inside one rule block.",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"External CSS files are saved with the .css file extension.",ans:true},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"font-size: 16; is a valid CSS declaration — no unit is required.",ans:false},
+  {part:3,label:"Part 3 — CSS Basics",type:"tf",q:"The * selector in CSS selects all elements on the page.",ans:true},
+
+  // PART 4 — CSS Selectors & Properties (MCQ)
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"How do you select an element with the class name 'box' in CSS?",opts:[".box","#box","box","*box"],ans:0},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"How do you select an element with id='main' in CSS?",opts:[".main","*main","#main","main"],ans:2},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"Which CSS property changes the text color?",opts:["font-color","text-color","color","foreground"],ans:2},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"Which CSS property sets the background color?",opts:["bg-color","background-color","color-background","fill"],ans:1},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"What does the margin property do in CSS?",opts:["Adds space inside the element border","Adds space outside the element border","Changes the font size","Sets the border width"],ans:1},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"What does the padding property do in CSS?",opts:["Adds space outside the element border","Removes the element's border","Adds space inside the element border","Changes the text color"],ans:2},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"Which value of display makes elements appear side by side in a line?",opts:["block","none","inline","hidden"],ans:2},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"Which CSS property changes the font size?",opts:["text-size","font-size","size","font"],ans:1},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"How do you make text bold using CSS?",opts:["font-weight: bold","text-style: bold","font-bold: true","bold: yes"],ans:0},
+  {part:4,label:"Part 4 — CSS Selectors & Properties",type:"mc",q:"Which CSS property controls the space between lines of text?",opts:["letter-spacing","word-spacing","line-height","text-gap"],ans:2},
+
+  // PART 5 — Write the Code
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write the basic HTML skeleton of a webpage. Include: DOCTYPE, &lt;html&gt;, &lt;head&gt;, &lt;title&gt;, and &lt;body&gt; tags.",model:"<!DOCTYPE html>\n<html>\n  <head>\n    <title>My Page</title>\n  </head>\n  <body>\n  </body>\n</html>"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write an HTML tag that displays an image. The image file is called photo.jpg and the alt text is 'My Photo'.",model:'<img src="photo.jpg" alt="My Photo">'},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write an HTML link that opens https://www.google.com and displays the text 'Go to Google'.",model:'<a href="https://www.google.com">Go to Google</a>'},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write an unordered list with three items: Apple, Banana, Mango.",model:"<ul>\n  <li>Apple</li>\n  <li>Banana</li>\n  <li>Mango</li>\n</ul>"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write a CSS rule that makes all &lt;p&gt; elements have red text and a font size of 18px.",model:"p {\n  color: red;\n  font-size: 18px;\n}"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write a CSS rule that gives the element with id='header' a blue background color.",model:"#header {\n  background-color: blue;\n}"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write an HTML form with one text input for a name and a submit button.",model:'<form>\n  <input type="text" name="name">\n  <button type="submit">Submit</button>\n</form>'},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write a CSS rule for a &lt;div&gt; with class 'card' that centers the text and sets padding to 20px.",model:".card {\n  text-align: center;\n  padding: 20px;\n}"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write an HTML table with 2 rows and 2 columns. Put any text in the cells.",model:"<table>\n  <tr>\n    <td>Row 1, Col 1</td>\n    <td>Row 1, Col 2</td>\n  </tr>\n  <tr>\n    <td>Row 2, Col 1</td>\n    <td>Row 2, Col 2</td>\n  </tr>\n</table>"},
+  {part:5,label:"Part 5 — Write the Code",type:"write",q:"Write a &lt;link&gt; tag that connects an external CSS file called styles.css to your HTML page. (This goes inside &lt;head&gt;.)",model:'<link rel="stylesheet" href="styles.css">'},
+];
+
+let current = 0;
+let answers = new Array(50).fill(null);
+let selfMarked = new Array(10).fill(null);
+let revealed = new Array(50).fill(false);
+let studentName = '', studentId = '';
+let timerInterval = null, secondsLeft = 3600;
+
+function startQuiz() {
+  studentName = document.getElementById('s-name').value.trim();
+  studentId = document.getElementById('s-id').value.trim();
+  if (!studentName) { document.getElementById('s-name').focus(); return; }
+  document.getElementById('start-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.add('active');
+  document.getElementById('timer').style.display = 'block';
+  buildMap();
+  renderQ();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) { clearInterval(timerInterval); showResults(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60), s = secondsLeft % 60;
+  const t = document.getElementById('timer');
+  t.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  t.className = 'timer-box';
+  if (secondsLeft <= 300) t.classList.add('danger');
+  else if (secondsLeft <= 600) t.classList.add('warn');
+}
+
+function buildMap() {
+  const map = document.getElementById('q-map');
+  map.innerHTML = '';
+  QUESTIONS.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'q-dot';
+    d.textContent = i+1;
+    d.id = 'dot-'+i;
+    d.onclick = () => { current = i; renderQ(); };
+    map.appendChild(d);
+  });
+}
+
+function updateMap() {
+  QUESTIONS.forEach((q,i) => {
+    const d = document.getElementById('dot-'+i);
+    d.className = 'q-dot';
+    if (i === current) { d.classList.add('current'); return; }
+    if (!revealed[i]) return;
+    if (q.type === 'write') { d.classList.add('answered-write'); return; }
+    const ok = q.type === 'tf' ? answers[i] === q.ans : answers[i] === q.ans;
+    d.classList.add(ok ? 'answered-correct' : 'answered-wrong');
+  });
+}
+
+function renderQ() {
+  const q = QUESTIONS[current];
+  const pct = Math.round(((current+1)/50)*100);
+  document.getElementById('part-label').textContent = q.label;
+  document.getElementById('q-counter').textContent = 'Question '+(current+1)+' of 50';
+  document.getElementById('progress-bar').style.width = pct+'%';
+  document.getElementById('btn-prev').style.visibility = current === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = current === 49 ? 'Finish & See Results →' : 'Next →';
+  document.getElementById('nav-note').textContent = q.type === 'write' ? 'Self-mark after viewing the model answer' : '';
+  updateMap();
+
+  const keys = ['A','B','C','D'];
+  let html = `<span class="q-type-badge type-${q.type}">${q.type==='tf'?'True / False':q.type==='mc'?'Multiple choice':'Write the code'}</span>`;
+  html += `<div class="q-text">${q.q}</div>`;
+
+  if (q.type === 'tf') {
+    const sel = answers[current], rev = revealed[current];
+    html += `<div class="options">`;
+    [{label:'True',val:true},{label:'False',val:false}].forEach((o,i) => {
+      let cls = 'opt';
+      const dis = rev ? 'disabled' : '';
+      if (rev) {
+        if (o.val === q.ans) cls += ' reveal-correct';
+        else if (sel === o.val) cls += ' wrong';
+      } else if (sel === o.val) cls += ' correct';
+      html += `<button class="${cls}" ${dis} onclick="answerTF(${o.val})"><span class="opt-key">${i===0?'T':'F'}</span>${o.label}</button>`;
+    });
+    html += `</div>`;
+    if (rev) {
+      const ok = answers[current] === q.ans;
+      html += `<div class="feedback-box show ${ok?'feedback-correct':'feedback-wrong'}">${ok?'✓ Correct!':'✗ Incorrect. The correct answer is: <strong>'+(q.ans?'True':'False')+'</strong>'}</div>`;
+    }
+  } else if (q.type === 'mc') {
+    const sel = answers[current], rev = revealed[current];
+    html += `<div class="options">`;
+    q.opts.forEach((opt,i) => {
+      let cls = 'opt';
+      const dis = rev ? 'disabled' : '';
+      if (rev) {
+        if (i === q.ans) cls += ' reveal-correct';
+        else if (sel === i) cls += ' wrong';
+      } else if (sel === i) cls += ' correct';
+      html += `<button class="${cls}" ${dis} onclick="answerMC(${i})"><span class="opt-key">${keys[i]}</span>${opt}</button>`;
+    });
+    html += `</div>`;
+    if (rev) {
+      const ok = answers[current] === q.ans;
+      html += `<div class="feedback-box show ${ok?'feedback-correct':'feedback-wrong'}">${ok?'✓ Correct!':'✗ Incorrect. The correct answer is: <strong>'+keys[q.ans]+' — '+q.opts[q.ans]+'</strong>'}</div>`;
+    }
+  } else {
+    const wIdx = current - 40;
+    const rev = revealed[current];
+    const val = answers[current] || '';
+    html += `<textarea class="write-area" id="write-ta" placeholder="Write your HTML or CSS code here..." oninput="saveWrite(this.value)">${escHtml(val)}</textarea>`;
+    html += `<p class="write-hint">Type your answer above, then reveal the model answer to compare and self-mark.</p>`;
+    html += `<button class="btn-show-model" id="btn-model" onclick="showModel(${wIdx})" ${rev?'disabled':''}>Show model answer</button>`;
+    html += `<div class="model-answer-box${rev?' show':''}" id="model-box">${rev?escHtml(q.model):''}</div>`;
+    if (rev) {
+      const sm = selfMarked[wIdx];
+      html += `<div class="self-mark-row show">`;
+      html += `<button class="btn-self${sm===1?' marked-yes':''}" onclick="setSelf(${wIdx},1)">✓ I got it right</button>`;
+      html += `<button class="btn-self${sm===0?' marked-no':''}" onclick="setSelf(${wIdx},0)">✗ I got it wrong</button>`;
+      html += `</div>`;
+    }
+  }
+  document.getElementById('q-content').innerHTML = html;
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function answerTF(val) {
+  if (revealed[current]) return;
+  answers[current] = val; revealed[current] = true; renderQ();
+}
+function answerMC(i) {
+  if (revealed[current]) return;
+  answers[current] = i; revealed[current] = true; renderQ();
+}
+function saveWrite(v) { answers[current] = v; }
+function showModel(wIdx) {
+  const ta = document.getElementById('write-ta');
+  if (ta) answers[current] = ta.value;
+  revealed[current] = true; renderQ();
+}
+function setSelf(wIdx, val) { selfMarked[wIdx] = val; renderQ(); }
+
+function nextQ() {
+  const ta = document.getElementById('write-ta');
+  if (ta) answers[current] = ta.value;
+  if (current === 49) { showResults(); return; }
+  current++; renderQ();
+}
+function prevQ() {
+  const ta = document.getElementById('write-ta');
+  if (ta) answers[current] = ta.value;
+  if (current === 0) return;
+  current--; renderQ();
+}
+
+function showResults() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('result-screen').classList.add('active');
+
+  let partScores = {1:{c:0,t:10},2:{c:0,t:10},3:{c:0,t:10},4:{c:0,t:10},5:{c:0,t:10}};
+  let autoCorrect = 0;
+
+  QUESTIONS.forEach((q,i) => {
+    if (q.type === 'tf' || q.type === 'mc') {
+      if (answers[i] === q.ans) { autoCorrect++; partScores[q.part].c++; }
+    }
+  });
+  selfMarked.forEach((v,i) => { if (v === 1) { partScores[5].c++; } });
+
+  const writeCorrect = selfMarked.filter(v=>v===1).length;
+  const total = autoCorrect + writeCorrect;
+  const pct = Math.round((total/50)*100);
+
+  document.getElementById('r-name').textContent = studentName + (studentId ? '  ·  ID: '+studentId : '');
+  document.getElementById('r-pct').textContent = pct + '%';
+
+  let grade = '';
+  if (pct >= 90) grade = 'Excellent — A';
+  else if (pct >= 75) grade = 'Good — B';
+  else if (pct >= 60) grade = 'Pass — C';
+  else grade = 'Needs Improvement — D';
+  document.getElementById('r-grade').textContent = grade;
+
+  document.getElementById('r-stats').innerHTML = `
+    <div class="stat-box"><div class="sv">${total}/50</div><div class="sl">Total correct</div></div>
+    <div class="stat-box"><div class="sv">${pct}%</div><div class="sl">Score</div></div>
+    <div class="stat-box"><div class="sv">${autoCorrect}/40</div><div class="sl">Auto-marked</div></div>
+    <div class="stat-box"><div class="sv">${writeCorrect}/10</div><div class="sl">Writing score</div></div>
+  `;
+
+  const partNames = {1:'HTML Basics',2:'HTML Elements',3:'CSS Basics',4:'CSS Selectors',5:'Write Code'};
+  let phtml = '';
+  for (let p=1;p<=5;p++) {
+    const c = partScores[p].c, t = partScores[p].t;
+    const pw = Math.round((c/t)*100);
+    phtml += `<div class="part-row">
+      <span class="pr-name">Part ${p} — ${partNames[p]}</span>
+      <div class="pr-track"><div class="pr-fill" style="width:${pw}%"></div></div>
+      <span class="pr-score">${c}/${t}</span>
+    </div>`;
+  }
+  document.getElementById('part-rows').innerHTML = phtml;
+
+  let rhtml = '';
+  QUESTIONS.forEach((q,i) => {
+    let tag = '', cls = '';
+    if (q.type === 'write') {
+      const wIdx = i-40;
+      if (selfMarked[wIdx] === 1) { tag='Self-marked ✓'; cls='tag-ok'; }
+      else if (selfMarked[wIdx] === 0) { tag='Self-marked ✗'; cls='tag-bad'; }
+      else { tag='Not marked'; cls='tag-manual'; }
+    } else {
+      const ok = answers[i] === q.ans;
+      tag = ok ? 'Correct' : (answers[i] === null ? 'Skipped' : 'Wrong');
+      cls = ok ? 'tag-ok' : 'tag-bad';
+    }
+    const qtext = q.q.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]+>/g,'');
+    rhtml += `<div class="review-item">
+      <span class="review-num">Q${i+1}</span>
+      <span class="review-q">${qtext.length > 70 ? qtext.substring(0,70)+'…' : qtext}</span>
+      <span class="review-tag ${cls}">${tag}</span>
+    </div>`;
+  });
+  document.getElementById('review-list').innerHTML = rhtml;
+}
+
+function retakeExam() {
+  current = 0;
+  answers = new Array(50).fill(null);
+  selfMarked = new Array(10).fill(null);
+  revealed = new Array(50).fill(false);
+  secondsLeft = 3600;
+  document.getElementById('result-screen').classList.remove('active');
+  document.getElementById('start-screen').classList.add('active');
+  document.getElementById('timer').style.display = 'none';
+  if (timerInterval) clearInterval(timerInterval);
+  document.getElementById('s-name').value = studentName;
+  document.getElementById('s-id').value = studentId;
+}
+</script>
+</body>
+</html>
